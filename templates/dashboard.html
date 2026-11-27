@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas Logistics — Operations Dashboard</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-2: #0f172a;
+            --border: #334155;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --primary: #3b82f6;
+            --ok: #22c55e;
+            --warn: #eab308;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .brand { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+        .pill {
+            font-size: 0.75rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+        }
+        .user-bar { display: flex; align-items: center; gap: 14px; font-size: 0.9rem; }
+        .logout-btn {
+            padding: 7px 14px;
+            border-radius: 7px;
+            background: #dc2626;
+            color: white;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        main { max-width: 1040px; margin: 28px auto; padding: 0 20px; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        .card-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+        .card-value { font-size: 1.5rem; font-weight: 700; margin-top: 6px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 13px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        th { background: #172033; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+        tr:last-child td { border-bottom: none; }
+        .status { font-weight: 600; }
+        .status.transit { color: #60a5fa; }
+        .status.hold { color: var(--warn); }
+        .status.done { color: var(--ok); }
+        .session-box {
+            margin-top: 22px;
+            background: var(--surface);
+            border: 1px dashed #475569;
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 0.84rem;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        code { color: #fde047; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <span>Atlas Logistics</span>
+            <span class="pill">{{ role }}</span>
+        </div>
+        <div class="user-bar">
+            <span>Signed in as <strong>{{ username }}</strong></span>
+            <a class="logout-btn" href="/logout">Logout</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="stats">
+            <div class="card">
+                <div class="card-label">Active Shipments</div>
+                <div class="card-value">14</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Fleet Utilization</div>
+                <div class="card-value">87%</div>
+            </div>
+            <div class="card">
+                <div class="card-label">On-Time Delivery</div>
+                <div class="card-value">96.4%</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Shipment ID</th>
+                    <th>Route</th>
+                    <th>Status</th>
+                    <th>ETA</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in shipments %}
+                <tr>
+                    <td><strong>{{ s.id }}</strong></td>
+                    <td>{{ s.route }}</td>
+                    <td>
+                        {% if s.status == "In Transit" %}
+                        <span class="status transit">{{ s.status }}</span>
+                        {% elif s.status == "Customs Hold" %}
+                        <span class="status hold">{{ s.status }}</span>
+                        {% else %}
+                        <span class="status done">{{ s.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ s.eta }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="session-box">
+            <span>Lab Session Inspector (for Student 3 simulation): <code>session_id={{ session_id }}</code></span>
+            <span id="js-cookie-readout"></span>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById("js-cookie-readout").textContent =
+            "document.cookie -> " + (document.cookie || "(none)");
+    </script>
+</body>
+</html>

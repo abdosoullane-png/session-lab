@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas Logistics — Dispatcher Sign In</title>
+    <style>
+        :root {
+            --bg: #0b1120;
+            --card: #111827;
+            --border: #1f2937;
+            --text: #f9fafb;
+            --muted: #9ca3af;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --danger-bg: rgba(239, 68, 68, 0.12);
+            --danger-text: #fca5a5;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+            color: var(--text);
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+        }
+        .panel {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .brand-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: var(--accent);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .brand-title { font-size: 1.1rem; font-weight: 700; }
+        .brand-sub { font-size: 0.78rem; color: var(--muted); }
+        h1 { font-size: 1.35rem; margin-bottom: 6px; }
+        .subtitle { font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; }
+        .error {
+            background: var(--danger-bg);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: var(--danger-text);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-size: 0.84rem;
+            color: #d1d5db;
+            margin-bottom: 6px;
+            margin-top: 12px;
+        }
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #374151;
+            background: #0f172a;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        button:hover { background: var(--accent-hover); }
+        .hint {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+        code { color: #93c5fd; }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <div class="brand">
+            <div class="brand-badge">AL</div>
+            <div>
+                <div class="brand-title">Atlas Logistics</div>
+                <div class="brand-sub">Regional Freight &amp; Dispatch Portal</div>
+            </div>
+        </div>
+        <h1>Sign in to console</h1>
+        <p class="subtitle">Access live shipment tracking and route controls.</p>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label for="username">Username</label>
+            <input id="username" type="text" name="username" placeholder="admin or abdo" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" placeholder="••••" required>
+
+            <button type="submit">Sign In</button>
+        </form>
+
+        <div class="hint">
+            Authorized accounts: <code>admin</code> or <code>abdo</code> (password: <code>1234</code>)
+        </div>
+    </div>
+</body>
+</html>
